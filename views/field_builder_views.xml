@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Form -->
+    <record id="view_partner_dynamic_field_builder_form" model="ir.ui.view">
+        <field name="name">partner.dynamic.field.builder.form</field>
+        <field name="model">partner.dynamic.field.builder</field>
+        <field name="arch" type="xml">
+            <form string="Partner Dynamic Field Builder">
+                <header>
+                    <button name="action_create_field"
+                            type="object"
+                            string="Create Field"
+                            class="btn-primary"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="field_label"/>
+                        <field name="technical_name" placeholder="x_passport_no"/>
+                        <field name="ttype"/>
+                        <field name="add_to_partner_form"/>
+                    </group>
+                </sheet>
+                
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree -->
+    <record id="view_partner_dynamic_field_builder_tree" model="ir.ui.view">
+        <field name="name">partner.dynamic.field.builder.tree</field>
+        <field name="model">partner.dynamic.field.builder</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="field_label"/>
+                <field name="technical_name"/>
+                <field name="ttype"/>
+                <field name="add_to_partner_form"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_partner_dynamic_field_builder" model="ir.actions.act_window">
+        <field name="name">Dynamic Field Builder</field>
+        <field name="res_model">partner.dynamic.field.builder</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_partner_dynamic_field_builder"
+              name="Dynamic Field Builder"
+              parent="contacts.menu_contacts"
+              action="action_partner_dynamic_field_builder"
+              sequence="99"/>
+</odoo>
